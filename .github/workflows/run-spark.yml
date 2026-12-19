@@ -1,0 +1,33 @@
+name: Execute PySpark Joins
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  run-spark-algorithms:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Build Docker image
+      run: |
+        echo "Building the Spark environment..."
+        docker build -t pyspark-assignment .
+
+    - name: Part A (all-pairs matching)
+      run: |
+        echo "------------------------------------------------"
+        echo "Starting part A..."
+        docker run --rm pyspark-assignment python A_part.py
+        echo "Part A done"
+
+    - name: Part B (three-way join)
+      run: |
+        echo "------------------------------------------------"
+        echo "Starting part B..."
+        docker run --rm pyspark-assignment python B_part.py
+        echo "Part B done"
